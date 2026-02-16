@@ -1,217 +1,220 @@
-// js/main.js
+// ==========================================
+// Custom Cursor
+// ==========================================
+const cursor = document.querySelector('.cursor');
+const cursorFollower = document.querySelector('.cursor-follower');
 
-// ------------------------------------------------------------------
-// Dynamic Project Loading Functions
-// NOTE: These rely on the global 'projectData' array loaded from js/projectData.js
-// ------------------------------------------------------------------
+let mouseX = 0;
+let mouseY = 0;
+let cursorX = 0;
+let cursorY = 0;
+let followerX = 0;
+let followerY = 0;
 
-/**
- * Generates the HTML string for a single project/blog card.
- * @param {object} item - The project data object.
- * @param {string} assetPrefix - The path prefix (e.g., '', '../', or '../../') to correctly link assets.
- */
-function generateCardHTML(item, assetPrefix = '') {
-    const isBlog = item.type === 'blog';
-    const linkText = isBlog ? 'Read Post' : 'Live Demo';
-    // Link to the details page is corrected by the assetPrefix if used on a nested page (like pages/projects.html)
-    const detailLink = item.detailsPage.startsWith('pages/') 
-        ? item.detailsPage.replace('pages/', assetPrefix + 'pages/')
-        : item.detailsPage;
+// Track mouse position
+document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+});
 
-    return `
-        <div data-category="${item.type}" class="project-card rounded-xl overflow-hidden bg-[#1a152e] border border-gray-700/50 shadow-lg hover:shadow-blue-500/20 transition-all duration-500">
-            <div class="h-56 overflow-hidden">
-                <img src="${assetPrefix}${item.imagePath}" alt="${item.title} Preview" class="w-full h-full object-cover">
-            </div>
-            <div class="p-6">
-                <h3 class="text-2xl font-semibold mb-2 text-white">${item.title}</h3>
-                <p class="text-gray-400 text-base mb-6 h-16 line-clamp-3">
-                    ${item.description}
-                </p>
-                <div class="flex justify-between items-center pt-4 border-t border-gray-700/30">
-                    <a href="${item.liveLink}" target="_blank" ${item.liveLink === '#' ? 'onclick="alert(\'Link coming soon!\'); return false;"' : ''} class="flex items-center text-blue-400 hover:text-white transition-colors duration-300">
-                        ${linkText} <i data-feather="external-link" class="w-4 h-4 ml-2"></i>
-                    </a>
-                    <a href="${detailLink}" class="flex items-center text-gray-300 hover:text-white transition-colors group">
-                        <span class="mr-1">Details</span>
-                        <i data-feather="plus" class="w-4 h-4 group-hover:rotate-90 transition-transform"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    `;
+// Smooth cursor animation
+function animateCursor() {
+    // Main cursor follows mouse quickly
+    cursorX += (mouseX - cursorX) * 0.15;  
+    cursorY += (mouseY - cursorY) * 0.15;
+
+    // Follower circle (larger ring)
+    followerX += (mouseX - followerX) * 0.8;  
+    followerY += (mouseY - followerY) * 0.8;
+        
+    cursor.style.transform = `translate(${cursorX}px, ${cursorY}px)`;
+    cursorFollower.style.transform = `translate(${followerX}px, ${followerY}px)`;
+    
+    requestAnimationFrame(animateCursor);
 }
 
-/**
- * Renders project cards into the container, with an optional limit for the homepage snippet.
- * @param {number|null} limit - Maximum number of cards to display.
- * @param {string} assetPrefix - Path prefix for assets (e.g., '' for index.html, '../../' for pages/projects.html).
- */
-function initializeProjectSection(limit = null, assetPrefix = '') {
-    const container = document.getElementById('project-cards-container');
-    // Ensure the container and data exist
-    if (!container || typeof projectData === 'undefined') {
-        console.error("Project data not loaded or container not found.");
-        return;
+animateCursor();
+
+// Expand cursor on hover
+const hoverElements = document.querySelectorAll('a, button, .project-card');
+hoverElements.forEach(el => {
+    el.addEventListener('mouseenter', () => {
+        cursor.style.transform = `translate(${cursorX}px, ${cursorY}px) scale(2)`;
+        cursorFollower.style.transform = `translate(${followerX}px, ${followerY}px) scale(1.5)`;
+    });
+    
+    el.addEventListener('mouseleave', () => {
+        cursor.style.transform = `translate(${cursorX}px, ${cursorY}px) scale(1)`;
+        cursorFollower.style.transform = `translate(${followerX}px, ${followerY}px) scale(1)`;
+    });
+});
+
+// ==========================================
+// Smooth Scroll
+// ==========================================
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
+
+// ==========================================
+// Mobile Navigation Toggle
+// ==========================================
+const navToggle = document.querySelector('.nav-toggle');
+const navLinks = document.querySelector('.nav-links');
+
+if (navToggle) {
+    navToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        navToggle.classList.toggle('active');
+    });
+}
+
+// ==========================================
+// Scroll Animations
+// ==========================================
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -100px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+        }
+    });
+}, observerOptions);
+
+// Observe sections
+document.querySelectorAll('section').forEach(section => {
+    section.style.opacity = '0';
+    section.style.transform = 'translateY(30px)';
+    section.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+    observer.observe(section);
+});
+
+// ==========================================
+// Project Card Tilt Effect
+// ==========================================
+const projectCards = document.querySelectorAll('.project-card');
+
+projectCards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        
+        const rotateX = (y - centerY) / 10;
+        const rotateY = (centerX - x) / 10;
+        
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+    });
+    
+    card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+    });
+});
+
+// ==========================================
+// Typing Effect for Hero (Optional Enhancement)
+// ==========================================
+function typeWriter(element, text, speed = 50) {
+    let i = 0;
+    element.textContent = '';
+    
+    function type() {
+        if (i < text.length) {
+            element.textContent += text.charAt(i);
+            i++;
+            setTimeout(type, speed);
+        }
     }
-
-    // Limit the data array for the homepage snippet
-    // Sort projects to show the newest ones (assuming newest are at the top of the array)
-    const dataToRender = limit ? projectData.slice(0, limit) : projectData;
-
-    // Generate and inject HTML
-    container.innerHTML = dataToRender.map(item => generateCardHTML(item, assetPrefix)).join('');
     
-    // Feather icons and filtering are re-initialized in the loadComponents loop/DOMContentLoaded
+    type();
 }
 
-// Make globally accessible for pages/projects.html
-window.initializeProjectSection = initializeProjectSection; 
+// ==========================================
+// Active Nav Link on Scroll
+// ==========================================
+const sections = document.querySelectorAll('section[id]');
+const navLinksArray = document.querySelectorAll('.nav-link');
 
-
-// ------------------------------------------------------------------
-// Main Component Loading Logic (Updated)
-// ------------------------------------------------------------------
-async function loadComponents() {
-    const components = [
-        'navbar', 'hero', 'about', 'experience', 'projects', 'contact', 'footer'
-    ];
+function highlightNav() {
+    const scrollY = window.pageYOffset;
     
-    for (const component of components) {
-        try {
-            const response = await fetch(`components/${component}.html`);
-            const data = await response.text();
-            
-            const tempDiv = document.createElement('div');
-            tempDiv.innerHTML = data;
-            
-            document.getElementById(component).innerHTML = tempDiv.innerHTML;
-            
-            // Execute inline scripts (for data and initializers)
-            const scripts = tempDiv.querySelectorAll('script');
-            scripts.forEach(script => {
-                if (script.src) {
-                    const newScript = document.createElement('script');
-                    newScript.src = script.src;
-                    document.head.appendChild(newScript).remove();
-                } else {
-                    // Use Function constructor for safer execution
-                    try {
-                        new Function(script.textContent)();
-                    } catch (e) {
-                        console.error('Error executing script:', e);
-                    }
+    sections.forEach(section => {
+        const sectionHeight = section.offsetHeight;
+        const sectionTop = section.offsetTop - 100;
+        const sectionId = section.getAttribute('id');
+        
+        if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+            navLinksArray.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${sectionId}`) {
+                    link.classList.add('active');
                 }
             });
+        }
+    });
+}
+
+window.addEventListener('scroll', highlightNav);
+
+// ==========================================
+// Stats Counter Animation
+// ==========================================
+function animateCounter(element, target, duration = 2000) {
+    const start = 0;
+    const increment = target / (duration / 16);
+    let current = start;
+    
+    const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+            element.textContent = target + '+';
+            clearInterval(timer);
+        } else {
+            element.textContent = Math.floor(current) + '+';
+        }
+    }, 16);
+}
+
+// Trigger counter animation when stats section is visible
+const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+            entry.target.classList.add('counted');
+            const statNumbers = entry.target.querySelectorAll('.stat-number');
             
-            // Component-specific initialization
-            if (component === 'hero') {
-                setTimeout(initializeTypewriter, 100);
-            }
-
-            if (component === 'projects') {
-                // 1. DYNAMICALLY RENDER THE CARDS (Limit 3 for homepage, assetPrefix='')
-                initializeProjectSection(3, '');
-                
-                // 2. Initialize filtering after cards are rendered
-                setTimeout(() => {
-                    if (window.initializeProjectFiltering) {
-                        window.initializeProjectFiltering();
-                    }
-                }, 100);
-            }
-
-        } catch (error) {
-            console.error(`Error loading ${component}:`, error);
-        }
-    }
-    
-    // Initialize Feather icons after all content is loaded
-    if (typeof feather !== 'undefined') {
-        feather.replace();
-    }
-}
-
-// ------------------------------------------------------------------
-// Modal and Utility Functions (Keep as provided by user)
-// ------------------------------------------------------------------
-function openExperienceModal(experienceId) {
-    // ... (rest of function)
-    const data = window.experienceData ? window.experienceData[experienceId] : null;
-
-    if (!data) {
-        console.error("Experience data not found for ID:", experienceId);
-        return;
-    }
-
-    const modal = document.getElementById('experienceModal');
-    const content = document.getElementById('modalContent');
-    
-    content.innerHTML = data.content;
-    
-    modal.classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
-    
-    // Re-initialize Feather icons in modal
-    if (typeof feather !== 'undefined') {
-        feather.replace();
-    }
-}
-
-function closeExperienceModal() {
-    const modal = document.getElementById('experienceModal');
-    modal.classList.add('hidden');
-    document.body.style.overflow = 'auto';
-}
-
-// Make functions globally accessible (for the HTML onclick attributes)
-window.openExperienceModal = openExperienceModal;
-window.closeExperienceModal = closeExperienceModal;
-
-// Close modal when clicking outside content (listener needs to be added once)
-document.addEventListener('DOMContentLoaded', function() {
-    const modal = document.getElementById('experienceModal');
-    if (modal) {
-        modal.addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeExperienceModal();
-            }
-        });
-    }
-
-    // Close modal with Escape key
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') {
-            const modal = document.getElementById('experienceModal');
-            if (modal && !modal.classList.contains('hidden')) {
-                closeExperienceModal();
-            }
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.textContent);
+                animateCounter(stat, target);
+            });
         }
     });
+}, { threshold: 0.5 });
 
-    // Initialize smooth scrolling
-    initializeSmoothScrolling();
-});
-// ------------------------------------------------------------------
-
-
-// Initialize smooth scrolling
-function initializeSmoothScrolling() {
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-        });
-    });
+const heroStats = document.querySelector('.hero-stats');
+if (heroStats) {
+    statsObserver.observe(heroStats);
 }
 
-// Initialize when page loads
-document.addEventListener('DOMContentLoaded', function() {
-    loadComponents(); 
+// ==========================================
+// Initialize
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+    console.log('Portfolio loaded successfully');
 });

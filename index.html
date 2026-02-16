@@ -1,41 +1,410 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mohammed Annan | Cyber Security Graduate</title>
-    <link rel="icon" type="image/png" href="assets/icon.png">
+    <title>Mohammed Annan | Senior Software Developer</title>
+    <link rel="stylesheet" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
-    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body class="dark-bg text-white">
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Background Grid -->
+    <div class="grid-bg"></div>
+    
     <!-- Navigation -->
-    <div id="navbar"></div>
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-bracket">[</span>
+                <span class="logo-text">MA</span>
+                <span class="logo-bracket">]</span>
+            </a>
+            <div class="nav-links">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#work" class="nav-link">Portfolio</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
 
     <!-- Hero Section -->
-    <div id="hero"></div>
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-label">Senior Software Engineer | Cybersecurity Graduate</div>
+                <h1 class="hero-title">
+                    <span class="line" data-delay="0">Mohammed</span>
+                    <span class="line" data-delay="100">Annan</span>
+                </h1>
+                <p class="hero-description">
+                    Building secure systems and intelligent software. Specializing in malware analysis, 
+                    binary security, and full-stack development.
+                </p>
+                <div class="hero-cta">
+                    <a href="#work" class="btn btn-primary">View My Work</a>
+                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                </div>
+            </div>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">3+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Projects Completed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">Publications</div>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- About Section -->
-    <div id="about"></div>
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-number">01</span>
+                <h2 class="section-title">About Me</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                     <p class="about-intro">
+                        MSc Cyber Security graduate from the University of York with 3+ years of experience 
+                        in secure backend engineering, AWS cloud infrastructure, and threat assessment.
+                    </p>
+                    <p>
+                        I've built red-blue team simulation labs for enterprise networks using Wazuh SIEM, Sysmon, 
+                        and Redline for real-time detection and forensics. My expertise spans vulnerability 
+                        assessments, penetration testing, ISO 27001 and GDPR compliance, and secure cloud-native 
+                        system design.
+                    </p>
+                    <p>
+                        From reducing cloud infrastructure costs by 38% through serverless architecture migrations 
+                        to discovering high-severity vulnerabilities in payment gateways, I'm passionate about 
+                        building scalable security solutions and automating threat mitigation.
+                    </p>
+                </div>
+                <div class="about-skills">
+                    <div class="skill-category">
+                        <h3 class="skill-title">Security & Research</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Malware Analysis</span>
+                            <span class="skill-tag">Binary Instrumentation</span>
+                            <span class="skill-tag">Reverse Engineering</span>
+                            <span class="skill-tag">Threat Intelligence</span>
+                            <span class="skill-tag">Penetration Testing</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3 class="skill-title">Development</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">JavaScript/Node.js</span>
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">Machine Learning</span>
+                            <span class="skill-tag">Docker</span>
+                            <span class="skill-tag">PostgreSQL</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3 class="skill-title">Tools & Frameworks</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Ghidra</span>
+                            <span class="skill-tag">IDA Pro</span>
+                            <span class="skill-tag">TensorFlow</span>
+                            <span class="skill-tag">FastAPI</span>
+                            <span class="skill-tag">Git</span>
+                            <span class="skill-tag">Linux</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- Experience Section -->
-    <div id="experience"></div>
+    <section id="experience" class="experience">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-number">02</span>
+                <h2 class="section-title">Experience</h2>
+            </div>
+            <div class="timeline">
+                <!-- International Student Ambassador -->
+                <div class="timeline-item" data-year="2024">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3 class="timeline-title">International Student Ambassador</h3>
+                            <span class="timeline-period">Nov 2024 - Dec 2025</span>
+                        </div>
+                        <div class="timeline-company">University of York</div>
+                        <p class="timeline-description">
+                            Representing the School of Business and Society, supporting international students through 
+                            campus tours, student panels, and outreach events. Acting as a liaison between students and 
+                            university departments while developing strong cross-cultural communication and leadership skills.
+                        </p>
+                    </div>
+                </div>
 
-    <!-- Projects Section -->
-    <div id="projects"></div>
+                <!-- Senior Software Engineer -->
+                <div class="timeline-item" data-year="2023">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3 class="timeline-title">Senior Software Engineer</h3>
+                            <span class="timeline-period">Mar 2023 - Sept 2024</span>
+                        </div>
+                        <div class="timeline-company">Intech Additive Solutions</div>
+                        <p class="timeline-description">
+                            Led migration to serverless AWS architecture, reducing infrastructure costs by 38%. Executed 
+                            vulnerability assessments using OWASP ZAP and Burp Suite, ensuring GDPR and ISO 27001 compliance. 
+                            Engineered centralized logging with FastAPI, cutting issue resolution time by 45%. Optimized 
+                            Kubernetes deployments, reducing compute costs by 35% while streamlining CI/CD pipelines.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Software Engineer -->
+                <div class="timeline-item" data-year="2021">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3 class="timeline-title">Software Engineer</h3>
+                            <span class="timeline-period">Jan 2021 - May 2022</span>
+                        </div>
+                        <div class="timeline-company">Nighthack Labs</div>
+                        <p class="timeline-description">
+                            Built secure ML pipelines for chemical entity extraction from patent documents, improving model 
+                            accuracy from 82% to 97%. Discovered and documented high-severity vulnerabilities in payment 
+                            gateway platforms using OWASP ZAP and Burp Suite. Developed secure backend services with threat 
+                            modeling integrated into Agile sprints, ensuring security-by-design.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Software Engineering Intern -->
+                <div class="timeline-item" data-year="2020">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3 class="timeline-title">Software Engineering Intern</h3>
+                            <span class="timeline-period">Feb 2020 - May 2020</span>
+                        </div>
+                        <div class="timeline-company">Epic.one</div>
+                        <p class="timeline-description">
+                            Built secure OAuth 2.0 authentication prototype using Django. Developed microservices for 
+                            COVID-19 campaign system with Rails, Sinatra, and FastAPI. Deployed centralized ELK stack 
+                            for system auditability and real-time anomaly detection, implementing secure data flows 
+                            across distributed architecture.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Work Section -->
+    <section id="work" class="work">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-number">03</span>
+                <h2 class="section-title">Featured Work</h2>
+            </div>
+            <div class="work-grid">
+                <!-- Featured Project 1: Masters Dissertation -->
+                <div class="project-card featured" data-category="research">
+                    <div class="project-image">
+                        <div class="project-overlay">
+                            <span class="project-category">Research</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Emulating Cyber Attacks on SME Networks</h3>
+                        <p class="project-description">
+                            MSc dissertation developing a tiered red vs blue detection model for small and 
+                            mid-sized enterprises. Built production-style enterprise security lab simulating 
+                            real-world attacks and evaluating defensive effectiveness using Wazuh SIEM, 
+                            Sysmon, and open-source tools—demonstrating 40%+ improvement in detection capability.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Wazuh SIEM</span>
+                            <span class="tech-tag">MITRE ATT&CK</span>
+                            <span class="tech-tag">Penetration Testing</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://medium.com/@adilk3293/defending-small-businesses-from-cyber-attacks-the-sme-security-crisis-1a938875561e" target="_blank" class="project-link">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                Read Full Research
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured Project 2: Binary Semantic Annotator -->
+                <div class="project-card featured" data-category="security">
+                    <div class="project-image">
+                        <div class="project-overlay">
+                            <span class="project-category">Cybersecurity</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Binary Semantic Annotator</h3>
+                        <p class="project-description">
+                            Advanced tool for automatically annotating binary files with semantic information, 
+                            leveraging program analysis and machine learning for reverse engineering workflows.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Ghidra</span>
+                            <span class="tech-tag">ML</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/sudo-annan/binary-semantic-annotator" target="_blank" class="project-link">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                                </svg>
+                                View Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured Project 2: Malware Classifier -->
+                <div class="project-card featured" data-category="security">
+                    <div class="project-image">
+                        <div class="project-overlay">
+                            <span class="project-category">Cybersecurity</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Full-Stack Malware Classifier</h3>
+                        <p class="project-description">
+                            End-to-end platform for malware detection using deep learning, featuring a React 
+                            frontend and FastAPI backend with real-time classification capabilities.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">FastAPI</span>
+                            <span class="tech-tag">TensorFlow</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/sudo-annan/fullstack-malware-classifier" target="_blank" class="project-link">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                                </svg>
+                                View Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured Project 3: Traffic Analytics Platform -->
+                <div class="project-card" data-category="software">
+                    <div class="project-image">
+                        <div class="project-overlay">
+                            <span class="project-category">Software Engineering</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Traffic Analytics Platform</h3>
+                        <p class="project-description">
+                            Real-time traffic monitoring and analytics system with interactive dashboards, 
+                            data visualization, and predictive capabilities.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">PostgreSQL</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/sudo-annan/traffic-analytics-platform" target="_blank" class="project-link">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                                </svg>
+                                View Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="work-cta">
+                <a href="pages/work.html" class="btn btn-primary">View All Work</a>
+            </div>
+        </div>
+    </section>
 
     <!-- Contact Section -->
-    <div id="contact"></div>
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-number">04</span>
+                <h2 class="section-title">Get In Touch</h2>
+            </div>
+            <div class="contact-content">
+                <p class="contact-intro">
+                    I'm always interested in discussing new opportunities, collaborations, or 
+                    interesting projects in security and software development.
+                </p>
+                <div class="contact-links">
+                    <a href="mailto:annankandlur@gmail.com" class="contact-link">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        <span>Email Me</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/mohammed-annan-19974155/" target="_blank" class="contact-link">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                            <rect x="2" y="9" width="4" height="12"></rect>
+                            <circle cx="4" cy="4" r="2"></circle>
+                        </svg>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="https://github.com/sudo-annan" target="_blank" class="contact-link">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                        </svg>
+                        <span>GitHub</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- Footer -->
-    <div id="footer"></div>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2026 Mohammed Annan. Built with passion for security and code.</p>
+            </div>
+        </div>
+    </footer>
 
-    <script src="js/typewriter.js"></script>
-    <script src="js/projectData.js"></script> 
     <script src="js/main.js"></script>
 </body>
 </html>

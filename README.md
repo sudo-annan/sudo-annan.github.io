@@ -15,20 +15,8 @@ This is a responsive, dynamic portfolio built using vanilla JavaScript for compo
 | Section | Status | Notes |
 | :--- | :--- | :--- |
 | **Website (Home)** | ✅ Live | View my core skills, experience, and contact information. |
-| **Projects Page** | 🚧 Under Construction | Currently gathering data, documentation, and screenshots. |
+| **Projects Page** | ✅ Live | Currently gathering data, documentation, and screenshots. |
 | **Tech Stack** | ✅ Live | Overview of my full technical arsenal. |
-
----
-
-## 🚧 Projects Section Status
-
-The Projects section is currently being populated with detailed documentation, case studies, and code links. Please check back soon!
-
-<div align="center">
-  <img src="https://sismo.app/wp-content/uploads/2019/02/under-construction-gif-11.gif" alt="Animated GIF showing a construction worker building a website" width="400"/>
-</div>
-
----
 
 ## 🔗 Get in Touch
 

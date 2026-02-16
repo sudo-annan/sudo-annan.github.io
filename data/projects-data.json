@@ -1,0 +1,203 @@
+{
+  "cybersecurity": [
+    {
+      "id": "binary-annotator",
+      "title": "Binary Semantic Annotator",
+      "tagline": "Automated semantic analysis for reverse engineering",
+      "type": "Cybersecurity",
+      "status": "Active",
+      "descriptionShort": "Advanced tool for automatically annotating binary files with semantic information to accelerate reverse engineering workflows. Leverages program analysis techniques and machine learning to identify functions, data structures...",
+      "descriptionFull": "An advanced tool for automatically annotating binary files with semantic information to accelerate reverse engineering workflows. Leverages program analysis techniques and machine learning to identify functions, data structures, and behavioral patterns in compiled binaries.",
+      "features": [
+        "Automated function identification and labeling",
+        "Data structure reconstruction",
+        "Control flow graph analysis",
+        "Integration with Ghidra and IDA Pro",
+        "ML-based pattern recognition"
+      ],
+      "technologies": ["Python", "Ghidra", "Machine Learning", "Binary Analysis", "Program Analysis"],
+      "techShort": ["Python", "Ghidra", "ML"],
+      "links": {
+        "github": "https://github.com/sudo-annan/binary-semantic-annotator"
+      }
+    },
+    {
+      "id": "malware-classifier",
+      "title": "Full-Stack Malware Classifier",
+      "tagline": "AI-powered malware detection platform",
+      "type": "Cybersecurity",
+      "status": "Active",
+      "descriptionShort": "Comprehensive malware detection system combining deep learning with modern web technologies. Features real-time classification, detailed threat analysis, and an intuitive interface for security analysts...",
+      "descriptionFull": "A comprehensive malware detection system combining deep learning with modern web technologies. Features real-time classification, detailed threat analysis, and an intuitive interface for security analysts. The platform processes binary samples through multiple ML models to provide accurate threat assessment.",
+      "features": [
+        "Real-time malware classification",
+        "Multi-model ensemble detection",
+        "Static and dynamic analysis integration",
+        "RESTful API for automation",
+        "Comprehensive threat reporting"
+      ],
+      "technologies": ["React", "FastAPI", "TensorFlow", "Docker", "PostgreSQL"],
+      "techShort": ["React", "FastAPI", "TensorFlow"],
+      "links": {
+        "github": "https://github.com/sudo-annan/fullstack-malware-classifier"
+      }
+    }
+  ],
+  "software": [
+    {
+      "id": "traffic-analytics",
+      "title": "Traffic Analytics Platform",
+      "tagline": "Real-time traffic monitoring and predictive analytics",
+      "type": "Software Engineering",
+      "status": "Active",
+      "descriptionShort": "Comprehensive traffic monitoring and analytics system for smart city infrastructure. Real-time data visualization, historical trend analysis, and predictive capabilities for traffic flow optimization...",
+      "descriptionFull": "A comprehensive traffic monitoring and analytics system designed for smart city infrastructure. Provides real-time data visualization, historical trend analysis, and predictive capabilities for traffic flow optimization. Built with scalability and performance in mind to handle high-volume data streams.",
+      "features": [
+        "Real-time traffic data processing",
+        "Interactive dashboards with D3.js visualizations",
+        "Predictive traffic flow modeling",
+        "RESTful API with WebSocket support",
+        "Historical data analysis and reporting"
+      ],
+      "technologies": ["Node.js", "React", "PostgreSQL", "D3.js", "WebSocket"],
+      "techShort": ["Node.js", "React", "PostgreSQL"],
+      "links": {
+        "github": "https://github.com/sudo-annan/traffic-analytics-platform"
+      }
+    },
+    {
+      "id": "purrfect-creations",
+      "title": "Purrfect Creations",
+      "tagline": "E-commerce platform for artisan goods",
+      "type": "Software Engineering",
+      "status": "Completed",
+      "descriptionShort": "Modern e-commerce application for artisan creators to showcase and sell handmade products. Clean interface with full shopping cart functionality, secure payment processing, and inventory management...",
+      "descriptionFull": "A modern e-commerce application built for artisan creators to showcase and sell their handmade products. Features a clean, user-friendly interface with full shopping cart functionality, secure payment processing, and inventory management. Demonstrates proficiency in full-stack web development and modern design principles.",
+      "features": [
+        "Product catalog with search and filtering",
+        "Shopping cart and checkout system",
+        "User authentication and profiles",
+        "Admin dashboard for inventory management",
+        "Responsive design for all devices"
+      ],
+      "technologies": ["React", "Node.js", "Express", "MongoDB", "Stripe"],
+      "techShort": ["React", "Node.js", "MongoDB"],
+      "links": {
+        "github": "https://github.com/sudo-annan/Purrfect-Creations"
+      }
+    }
+  ],
+"research": [
+    {
+      "id": "dissertation",
+      "title": "Emulating Cyber Attacks on SME Networks",
+      "subtitle": "A Tiered Red vs Blue Detection Model",
+      "type": "Research",
+      "publicationType": "dissertation",
+      "meta": "University of York • September 2025",
+      "award": "🏆 Highest Performing Student Award",
+      "descriptionShort": "Designed production-style enterprise security lab simulating real-world cyber attacks across progressively hardened SME environments. Built multi-tier lab with Windows Server AD, Linux web server, pfSense firewall. Deployed Wazuh SIEM achieving 40%+ detection improvement...",
+      "descriptionFull": "Designed and implemented a production-style enterprise security lab to simulate real-world cyber attacks and evaluate defensive effectiveness across progressively hardened environments. Built a multi-tier enterprise lab (Windows Server AD, domain-joined endpoints, Linux web server, pfSense firewall) modeling realistic SME network architectures.",
+      "achievements": [
+        "Built 3-tier enterprise security lab simulating realistic SME environments",
+        "Mapped offensive techniques to MITRE ATT&CK for real-world threat alignment",
+        "Achieved 40%+ improvement in detection capability through layered defenses",
+        "Conducted full attack lifecycle emulation: reconnaissance, credential attacks, web exploitation, privilege escalation",
+        "Deployed centralized detection stack using Wazuh SIEM, Sysmon, Fail2Ban",
+        "Performed forensic analysis using Redline, Wireshark, and Volatility",
+        "Awarded Highest Performing Student in Cyber Security cohort",
+        "Graduated with Merit distinction"
+      ],
+      "impact": "Proposed cost-effective security framework suitable for SMEs with limited budgets. Demonstrated how open-source tools and structured methodologies can significantly improve threat detection and incident response capabilities in resource-constrained environments.",
+      "technologies": [
+        "Wazuh SIEM",
+        "MITRE ATT&CK",
+        "Sysmon",
+        "Fail2Ban",
+        "Kali Linux",
+        "WordPress Exploitation",
+        "Active Directory",
+        "Penetration Testing",
+        "Redline Forensics",
+        "Wireshark",
+        "pfSense"
+      ],
+      "techShort": [
+        "Wazuh SIEM",
+        "MITRE ATT&CK",
+        "Penetration Testing"
+      ],
+      "links": {
+        "blog": "https://medium.com/@adilk3293/defending-small-businesses-from-cyber-attacks-the-sme-security-crisis-1a938875561e"
+      }
+    },
+    {
+      "id": "compiler-optimization-ml",
+      "title": "Optimizing Compilation using Machine Learning Models",
+      "type": "Journal Paper",
+      "publicationType": "paper",
+      "meta": "IJRESM • May 2019",
+      "descriptionShort": "Survey of ML-driven compiler optimization techniques including spatial instruction distribution analysis, genetic algorithms for code space optimization, and automated feature generation for performance tuning...",
+      "descriptionFull": "Comprehensive analysis of machine learning applications in compiler optimization. Explored supervised and unsupervised learning approaches for selecting optimal compiler configurations, reducing code size, and improving execution performance through intelligent feature selection and genetic algorithm-based optimization sequences.",
+      "achievements": [
+        "Analyzed spatial distribution-based feature generation for compiler optimization",
+        "Evaluated genetic algorithms for automated optimization sequence discovery",
+        "Demonstrated 76% performance improvement over standard GCC compilation",
+        "Proposed framework for automatic feature generation in ML-based compilers",
+        "Integrated supervised learning for predictive compiler optimization"
+      ],
+      "impact": "Demonstrated that ML-based compiler optimization outperforms traditional hand-designed optimization sequences. Showed feasibility of using genetic algorithms and automated feature extraction to significantly improve compiler performance across diverse program types.",
+      "technologies": [
+        "Machine Learning",
+        "Genetic Algorithms",
+        "Compiler Optimization",
+        "GCC",
+        "Feature Engineering",
+        "Supervised Learning"
+      ],
+      "techShort": [
+        "Machine Learning",
+        "Genetic Algorithms",
+        "Compilers"
+      ],
+      "links": {
+        "paper": "https://www.ijresm.com/Vol.2_2019/Vol2_Iss5_May19/IJRESM_V2_I5_179.pdf"
+      }
+    },
+    {
+      "id": "multi-label-classification-ga",
+      "title": "Practical Significance of GA PartCC in Multi-Label Classification",
+      "type": "Conference Paper",
+      "publicationType": "paper",
+      "meta": "IEEE TENCON 2019",
+      "descriptionShort": "Novel approach combining Genetic Algorithms with Partial Classifier Chains for multi-label text classification. Applied to toxic comment detection achieving 93.2% accuracy, a 2% improvement over traditional methods...",
+      "descriptionFull": "Developed an enhanced multi-label classification model using Genetic Algorithms to optimize Partial Classifier Chains (GA-PartCC). Addressed key limitations of traditional Classifier Chains by intelligently selecting relevant labels and determining optimal label ordering. Applied to toxic comment classification on social media with highly imbalanced datasets.",
+      "achievements": [
+        "Achieved 93.2% classification accuracy vs 91% for traditional Classifier Chains",
+        "Implemented GA-based label ordering optimization for improved prediction",
+        "Developed partial chain model removing redundant labels from classification pipeline",
+        "Applied TF-IDF vectorization and NLTK preprocessing for text feature extraction",
+        "Demonstrated practical application in detecting toxicity, threats, obscenity, and hate speech"
+      ],
+      "impact": "Provided computationally efficient alternative to deep learning for multi-label classification in resource-constrained environments. Demonstrated practical significance for social media content moderation and real-time toxic comment detection at scale.",
+      "technologies": [
+        "Genetic Algorithms",
+        "Multi-Label Classification",
+        "Classifier Chains",
+        "NLP",
+        "Python",
+        "Scikit-learn",
+        "NLTK",
+        "TF-IDF"
+      ],
+      "techShort": [
+        "Genetic Algorithms",
+        "Multi-Label Classification",
+        "NLP"
+      ],
+      "links": {
+        "paper": "https://ieeexplore.ieee.org/document/8929317"
+      }
+    }
+  ]
+}
