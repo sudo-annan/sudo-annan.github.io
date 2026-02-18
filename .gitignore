@@ -91,6 +91,7 @@ yarn-error.log*
 *.js 
 !/js/main.js 
 !/js/projectData.js
+!/js/projects.js        ← ADD THIS LINE
 !/js/typewriter.js 
 *.d.ts
 
