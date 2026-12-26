@@ -36,6 +36,9 @@ const SOFT: Scene[] = ['home', 'projects'];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 export const calm = () => reduced.matches;
 const wait = (ms: number) => new Promise<void>((f) => setTimeout(f, ms));
+/** Two frames later, so what changed is really on the screen. A tab in the background draws no frames. */
+const painted = () =>
+  Promise.race([new Promise<void>((f) => requestAnimationFrame(() => requestAnimationFrame(() => f()))), wait(150)]);
 const smooth = (x: number) => {
   x = Math.max(0, Math.min(1, x));
   return x * x * x * (x * (6 * x - 15) + 10);
@@ -61,9 +64,13 @@ export class Stage {
   readonly el: HTMLElement;
   private veil: HTMLElement;
   private shade: HTMLElement;
+  private frame: HTMLElement;
   private scenes = new Map<string, HTMLElement>();
   private films = new Map<string, HTMLVideoElement>();
   private skipNow: (() => void) | undefined;
+  /** The room asked for last, and how many have been asked for. A slow picture may not push aside a newer one. */
+  private aim: Scene | undefined;
+  private asks = 0;
   current: Scene | undefined;
   onlayout: (v: View) => void = () => {};
   /** Called once for each new room picture, to hang things on its walls. */
@@ -73,6 +80,7 @@ export class Stage {
     this.el = root.querySelector('.stage')!;
     this.veil = root.querySelector('.veil')!;
     this.shade = root.querySelector('.shade')!;
+    this.frame = root;
     this.layout();
     addEventListener('resize', () => this.layout());
   }
@@ -89,11 +97,7 @@ export class Stage {
     r.setProperty('--ox', `${v.x}px`);
     r.setProperty('--oy', `${v.y}px`);
     document.documentElement.dataset.shape = v.shape;
-    if (before !== v.shape && this.current) {
-      const c = this.current;
-      this.current = undefined;
-      void this.show(c).then(() => this.onlayout(this.view));
-    }
+    if (before !== v.shape && this.aim) void this.show(this.aim).then(() => this.onlayout(this.view));
     this.onlayout(v);
   }
 
@@ -116,7 +120,8 @@ export class Stage {
   private picture(file: string): HTMLImageElement {
     const i = new Image();
     i.alt = '';
-    i.decoding = 'async';
+    // it is always decoded before it is shown, and has to appear together with the words
+    i.decoding = 'sync';
     i.draggable = false;
     i.src = address(`img/${file}.webp`);
     return i;
@@ -161,14 +166,26 @@ export class Stage {
   }
 
   async show(name: Scene): Promise<void> {
-    const el = this.scene(name);
+    const mine = ++this.asks;
+    this.aim = name;
     await Promise.race([this.ready(name), wait(2500)]);
+    // somebody has moved on while this picture was loading
+    if (mine !== this.asks) return;
+    const el = this.scene(name);
+    // the newest room always lies on top
+    if (!el.classList.contains('on')) this.el.append(el);
     this.scenes.forEach((s) => {
       s.classList.toggle('on', s === el);
       s.style.transform = '';
       s.style.opacity = '';
     });
+    this.frame.classList.add('up');
     this.current = name;
+    await painted();
+  }
+  /** While the camera moves, the pictures get layers of their own. At rest they are part of the page again. */
+  moving(on: boolean): void {
+    this.el.classList.toggle('moving', on);
   }
   /** Lights down, change room, lights up. */
   async dim(name: Scene, meanwhile: () => void = () => {}): Promise<void> {
@@ -224,7 +241,7 @@ export class Stage {
   async film(
     from: string,
     to: string,
-    end: () => void,
+    end: () => void | Promise<void>,
     eachFrame: (frame: number) => void = () => {},
   ): Promise<boolean> {
     if (calm()) return false;
@@ -261,7 +278,8 @@ export class Stage {
     cancelAnimationFrame(raf);
     this.skipNow = undefined;
     v.pause();
-    end();
+    // the last frame stays until the room behind it is there
+    await end();
     v.classList.remove('on');
     await wait(160);
     return true;
@@ -283,6 +301,7 @@ export class Stage {
       each(1);
       return;
     }
+    this.moving(true);
     if (B) {
       B.classList.add('on');
       B.style.opacity = '0';
@@ -314,6 +333,7 @@ export class Stage {
     this.skipNow = undefined;
     if (to) await this.show(to);
     B?.classList.remove('coming');
+    this.moving(false);
   }
   /** The view after a push stays where it is until this is called. */
   hold(name: Scene, a: Box, b: Box, k: number): void {

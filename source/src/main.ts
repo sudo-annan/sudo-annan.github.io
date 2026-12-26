@@ -124,6 +124,7 @@ async function glide(room: JagisRoom, from: number, to: number, ms: number, comi
   void coming?.then(() => {
     arrived = true;
   });
+  stage.moving(true);
   await new Promise<void>((ok) => {
     let t0 = 0,
       last = 0;
@@ -139,6 +140,7 @@ async function glide(room: JagisRoom, from: number, to: number, ms: number, comi
     };
     requestAnimationFrame(tick);
   });
+  stage.moving(false);
 }
 /** Which way the About door is from where JAGI talks. The film starts from there. */
 const DOOR = { landscape: 1.549, portrait: 2.143 };
@@ -156,7 +158,7 @@ async function lead(room: JagisRoom): Promise<void> {
     });
   }
   // the shade stays until the picture fills the window again
-  window.setTimeout(() => stage.tone(''), 480);
+  cue(() => stage.tone(''), 480);
   if (room === 'home') {
     jagi?.away(DOOR[stage.view.shape]);
     stage.light('home', 'about');
@@ -172,7 +174,7 @@ async function lead(room: JagisRoom): Promise<void> {
   const film = stage.film(
     'home',
     'lead',
-    () => void stage.show('desk'),
+    () => stage.show('desk'),
     (frame) => {
       veil.classList.remove('on');
       // the live JAGI stays until the one in the film is on the screen
@@ -529,6 +531,13 @@ const TONE: Record<Place, '' | 'side' | 'low' | 'high' | 'screen' | 'corner' | '
   ask: 'chat',
 };
 const veil = $('.veil');
+/** Something that happens part of the way through a walk. If the walk is cut short, it must not happen later. */
+const cues = new Set<number>();
+const cue = (f: () => void, ms: number) => cues.add(window.setTimeout(f, ms));
+function cut(): void {
+  cues.forEach(clearTimeout);
+  cues.clear();
+}
 
 async function travel(to: Place): Promise<void> {
   const from = here!;
@@ -556,7 +565,7 @@ async function travel(to: Place): Promise<void> {
   if (from === 'ask') {
     const room = PLACES.ask.up as JagisRoom;
     if (to === room) {
-      window.setTimeout(() => stage.tone(TONE[to]), calm() ? 0 : 430);
+      cue(() => stage.tone(TONE[to]), calm() ? 0 : 430);
       jagi?.enter(room);
       await glide(room, 1, 0, 900);
       stage.tone(TONE[to]);
@@ -601,7 +610,7 @@ async function travel(to: Place): Promise<void> {
       stage.prepare('home', 'about');
       await wait(calm() ? 0 : 620);
       stage.tone('low');
-      if (await stage.film('home', 'about', () => void stage.show('about'), passing)) return;
+      if (await stage.film('home', 'about', () => stage.show('about'), passing)) return;
     }
     if (to === 'about' || to === 'projects' || to === 'blog' || to === 'robot') {
       if (to !== 'about') await wait(calm() ? 0 : 560);
@@ -609,7 +618,7 @@ async function travel(to: Place): Promise<void> {
         Z = f.b.w / f.a.w,
         T = [f.b.x + f.b.w / 2 - Z * (f.a.x + f.a.w / 2), f.b.y + f.b.h / 2 - Z * (f.a.y + f.a.h / 2)];
       stage.tone(TONE[to]);
-      if (to !== 'robot' && !calm()) window.setTimeout(() => veil.classList.add('on'), 560);
+      if (to !== 'robot' && !calm()) cue(() => veil.classList.add('on'), 560);
       await stage.push('home', undefined, f.a, f.b, to === 'robot' ? 1000 : 950, (k) => {
         const z = Math.pow(Z, k),
           g = (1 - z) / (1 - Z);
@@ -621,7 +630,7 @@ async function travel(to: Place): Promise<void> {
           'blog',
           () => {
             stage.light('home', '');
-            void stage.show('blog');
+            return stage.show('blog');
           },
           () => veil.classList.remove('on'),
         );
@@ -630,6 +639,7 @@ async function travel(to: Place): Promise<void> {
           return;
         }
       }
+      cut();
       if (to !== 'robot') {
         await stage.show(S);
         stage.light('home', '');
@@ -647,7 +657,7 @@ async function travel(to: Place): Promise<void> {
     if (
       await stage.film('about', 'home', () => {
         stage.light('home', 'about');
-        void stage.show('home');
+        return stage.show('home');
       })
     ) {
       stage.light('home', '');
@@ -660,7 +670,7 @@ async function travel(to: Place): Promise<void> {
     const f = framing(to);
     stage.light('about', to);
     stage.tone(TONE[to] === 'screen' ? '' : TONE[to]);
-    if (to === 'experience' && !calm()) window.setTimeout(() => stage.tone('screen'), 470);
+    if (to === 'experience' && !calm()) cue(() => stage.tone('screen'), 470);
     await stage.push('about', f.to, f.a, f.b, 900);
     stage.tone(TONE[to]);
     return;
@@ -701,6 +711,7 @@ function settle(p: Place): void {
 }
 async function back(name: Scene, a: Box, b: Box, ms: number): Promise<void> {
   if (calm()) return;
+  stage.moving(true);
   await new Promise<void>((ok) => {
     let t0 = 0;
     const tick = (now: number) => {
@@ -713,6 +724,7 @@ async function back(name: Scene, a: Box, b: Box, ms: number): Promise<void> {
     };
     requestAnimationFrame(tick);
   });
+  stage.moving(false);
 }
 
 /** The article that the address asks for. */
@@ -745,8 +757,11 @@ async function go(to: Place, first = false): Promise<void> {
   } catch (e) {
     console.error(e);
     await stage.show(PLACES[to].scene);
-    stage.tone(TONE[to]);
   }
+  // however the walk went, nothing of it stays behind
+  cut();
+  veil.classList.remove('on');
+  stage.tone(TONE[to]);
   here = to;
   words(to);
   if (inJagisRoom(to)) jagi?.enter(to);
