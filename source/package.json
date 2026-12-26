@@ -1,0 +1,22 @@
+{
+  "name": "annan-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && node --experimental-strip-types --no-warnings test/questions.ts && vite build",
+    "test": "node --experimental-strip-types --no-warnings test/questions.ts",
+    "format": "prettier --write src test vite.config.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "description": "The source of sudo-annan.github.io"
+}

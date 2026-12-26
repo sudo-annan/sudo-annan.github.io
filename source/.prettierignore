@@ -1,0 +1,3 @@
+src/scene/*.json
+src/chat/real-words.ts
+dist
